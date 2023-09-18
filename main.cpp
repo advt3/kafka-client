@@ -21,32 +21,42 @@ int main() {
 
     // Check connection to Kafka broker
     RdKafka::Metadata *metadata = nullptr;
-    RdKafka::ErrorCode err = producer->metadata(true, nullptr, &metadata, 5000);
+    RdKafka::ErrorCode metadataError = producer->metadata(true, nullptr, &metadata, 5000);
     delete metadata;
-    if (err == RdKafka::ERR_NO_ERROR) {
+    if (metadataError == RdKafka::ERR_NO_ERROR) {
         std::cout << "Connection to Kafka broker is possible." << std::endl;
     } else {
-        std::cerr << "Connection to Kafka broker failed: " << RdKafka::err2str(err) << std::endl;
+        std::cerr << "Connection to Kafka broker failed: " << RdKafka::err2str(metadataError) << std::endl;
         return 2;
     }
 
-    // Create Kafka topic handle using unique_ptr
-    std::unique_ptr<RdKafka::Topic> topicHandle(RdKafka::Topic::create(producer.get(), topic, conf.get(), error_str));
-    if (!topicHandle) {
-        std::cerr << "Failed to create topic: " << error_str << std::endl;
-        return 3;
+    RdKafka::ErrorCode producerError = producer->produce(
+            topic,
+            RdKafka::Topic::PARTITION_UA,
+            RdKafka::Producer::RK_MSG_COPY,
+            const_cast<char *>(message.c_str()), message.size(),
+            /* Key */
+            NULL, 0,
+            /* Timestamp (defaults to current time) */
+            0,
+            /* Message headers, if any */
+            NULL,
+            /* Per-message opaque value passed to
+             * delivery report */
+            NULL
+    );
+
+    if (producerError != RdKafka::ERR_NO_ERROR) {
+        std::cerr << "Failed to produce message: " << RdKafka::err2str(producerError) << std::endl;
+    }else{
+        std::cout << "Message Send" << std::endl;
     }
 
-    // Produce a message to Kafka
-    RdKafka::ErrorCode resp = producer->produce(
-            topicHandle.get(), RdKafka::Topic::PARTITION_UA, RdKafka::Producer::RK_MSG_COPY,
-            const_cast<char *>(message.c_str()), message.size(), nullptr, nullptr);
+    producer->flush(10 * 1000);
 
-    if (resp != RdKafka::ERR_NO_ERROR) {
-        std::cerr << "Failed to produce message: " << RdKafka::err2str(resp) << std::endl;
-        return 4;
-    } else {
-        std::cout << "Message produced to Kafka topic!" << std::endl;
-    }
+    if (producer->outq_len() > 0)
+        std::cerr << "% " << producer->outq_len()
+                  << " message(s) were not delivered" << std::endl;
+
     return 0;
 }
