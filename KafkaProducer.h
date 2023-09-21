@@ -1,17 +1,18 @@
 //
 // Created by Santiago Hurtado on 20.09.23.
 //
-#include "IKafkaProducer.h"
+#include "IProducer.h"
 #include <librdkafka/rdkafkacpp.h>
 #include <memory>
 #include <iostream>
 #include <stdexcept>
 
-class KafkaProducer : public IKafkaProducer {
+class KafkaProducer : public IProducer {
 private:
     std::unique_ptr<RdKafka::Producer> kafkaProducer;
 
 public:
+
     explicit KafkaProducer(const std::string &brokers) {
         try {
             std::unique_ptr<RdKafka::Conf> conf(RdKafka::Conf::create(RdKafka::Conf::CONF_GLOBAL));
@@ -71,4 +72,5 @@ public:
             // You can choose to log or handle this exception as needed
         }
     }
+
 };

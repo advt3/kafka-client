@@ -5,7 +5,7 @@
 int main() {
     try {
         std::string brokers = "thinkstation:9094";
-        std::unique_ptr<IKafkaProducer> producer = std::make_unique<KafkaProducer>(brokers);
+        std::unique_ptr<IProducer> producer = std::make_unique<KafkaProducer>(brokers);
         producer->sendMessage("my-topic", "Hello, Kafka!");
     }
     catch (const std::exception &ex) {
