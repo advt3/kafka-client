@@ -4,7 +4,7 @@
 class KafkaProducerTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        producer = std::make_unique<KafkaProducer>("localhost:9092");
+        producer = std::make_unique<KafkaProducer>("localhost:9094");
     }
 
     void TearDown() override {
