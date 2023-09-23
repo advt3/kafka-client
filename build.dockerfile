@@ -13,12 +13,17 @@ RUN apt-get update && apt-get install -y \
     liblz4-dev \
     zlib1g-dev \
     libssl-dev \
-    libsasl2-dev
+    libsasl2-dev\
+    pkg-config \
+    protobuf-compiler \
+    libprotobuf-dev
 
 WORKDIR /build
 
-RUN git clone https://github.com/confluentinc/librdkafka.git librdkafka \
-    && cd librdkafka && cmake -H. -B_cmake_build && cmake --build _cmake_build --target install
+RUN git clone https://github.com/confluentinc/librdkafka.git /build/librdkafka
+
+RUN cd /build/librdkafka && cmake -H. -B_cmake_build && cmake --build _cmake_build --target install \
+    && rm -rf /build/librdkafka
 
 WORKDIR /opt
 
