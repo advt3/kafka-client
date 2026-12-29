@@ -17,4 +17,5 @@ add_executable(${PROJECT_NAME} main.cpp KafkaProducer.h)
 target_link_libraries(${PROJECT_NAME} PUBLIC RdKafka::rdkafka++)
 add_subdirectory(serializer)
 
+enable_testing()
 add_subdirectory(tests)
