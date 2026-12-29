@@ -1,6 +1,6 @@
 FROM ubuntu:22.04
 
-ENV LIBRDKAFKA_VERSION="v2.2.0"
+ENV LIBRDKAFKA_VERSION="v2.16.0"
 
 ENV LD_LIBRARY_PATH=/usr/local/lib/:$LD_LIBRARY_PATH
 
@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /build
 
-RUN git clone https://github.com/confluentinc/librdkafka.git /build/librdkafka
+RUN git clone --branch ${LIBRDKAFKA_VERSION} https://github.com/confluentinc/librdkafka.git /build/librdkafka
 
 RUN cd /build/librdkafka && cmake -H. -B_cmake_build && cmake --build _cmake_build --target install \
     && rm -rf /build/librdkafka
