@@ -43,6 +43,11 @@ public:
 
     void sendMessage(const std::string &topic, const std::string &message) override {
         try {
+            // librdkafka accepts an empty topic name without an error
+            if (topic.empty()) {
+                throw std::runtime_error("Failed to produce message: topic is empty");
+            }
+
             RdKafka::ErrorCode producerError = kafkaProducer->produce(
                     topic,
                     RdKafka::Topic::PARTITION_UA,
@@ -71,7 +76,7 @@ public:
             }
         } catch (const std::exception &ex) {
             std::cerr << "Exception during message sending: " << ex.what() << std::endl;
-            // You can choose to log or handle this exception as needed
+            throw; // Rethrow so the caller knows the message was not sent
         }
     }
 
