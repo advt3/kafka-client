@@ -2,9 +2,14 @@
 #include <memory>
 #include "KafkaProducer.h"
 
-int main() {
+int main(int argc, char *argv[]) {
     try {
-        std::string brokers = "thinkstation:9094";
+        std::string brokers;
+        if (argc > 1) {
+            brokers = argv[1];
+        } else {
+            brokers = "localhost:9094";
+        }
         std::unique_ptr<IProducer> producer = std::make_unique<KafkaProducer>(brokers);
         producer->sendMessage("my-topic", "Hello, Kafka!");
     }
