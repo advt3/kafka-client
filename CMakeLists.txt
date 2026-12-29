@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 #Check that is the correct path, latest version from 22.09.2023
-#list(APPEND CMAKE_MODULE_PATH "/usr/local/lib/cmake/RdKafka")
+list(APPEND CMAKE_MODULE_PATH "/usr/local/lib/cmake/RdKafka")
 
 #find_package(LZ4 REQUIRED)
 
