@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /build
 
-RUN git clone https://github.com/confluentinc/librdkafka.git /build/librdkafka
+RUN git clone --branch ${LIBRDKAFKA_VERSION} https://github.com/confluentinc/librdkafka.git /build/librdkafka
 
 RUN cd /build/librdkafka && cmake -H. -B_cmake_build && cmake --build _cmake_build --target install \
     && rm -rf /build/librdkafka
