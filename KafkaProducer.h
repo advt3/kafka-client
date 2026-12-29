@@ -32,6 +32,8 @@ public:
             if (metadataError != RdKafka::ERR_NO_ERROR) {
                 throw std::runtime_error("Failed to create producer: " + error_str);
             }
+
+            kafkaProducer = std::move(producer);
         }
         catch (const std::exception &ex) {
             std::cerr << "Exception during Kafka producer initialization: " << ex.what() << std::endl;
