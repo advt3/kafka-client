@@ -30,7 +30,7 @@ public:
             RdKafka::ErrorCode metadataError = producer->metadata(true, nullptr, &metadata, 5000);
             delete metadata;
             if (metadataError != RdKafka::ERR_NO_ERROR) {
-                throw std::runtime_error("Failed to create producer: " + error_str);
+                throw std::runtime_error("Failed to create producer: " + RdKafka::err2str(metadataError));
             }
 
             kafkaProducer = std::move(producer);
