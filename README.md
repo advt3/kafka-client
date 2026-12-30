@@ -46,6 +46,7 @@ make ci
 - CMake 3.22 or newer
 - librdkafka C/C++ library, built and installed with CMake (see `build.dockerfile`). The Ubuntu `librdkafka-dev`
   package has no CMake files, so it is not enough.
+  After installing librdkafka, run `sudo ldconfig`, or programs cannot find `librdkafka.so.1`.
 - Protobuf compiler and library (on Ubuntu `protobuf-compiler` and `libprotobuf-dev`)
 - Internet access, as CMake downloads GoogleTest
 
