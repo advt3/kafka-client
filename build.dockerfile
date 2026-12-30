@@ -2,7 +2,7 @@ FROM ubuntu:22.04
 
 ENV LIBRDKAFKA_VERSION="v2.16.0"
 
-ENV LD_LIBRARY_PATH=/usr/local/lib/:$LD_LIBRARY_PATH
+ENV LD_LIBRARY_PATH=/usr/local/lib/
 
 RUN apt-get update && apt-get install -y \
     git \
