@@ -1,0 +1,9 @@
+# Build output
+build/
+cmake-build-*/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
