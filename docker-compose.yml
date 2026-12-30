@@ -1,5 +1,3 @@
-version: "3"
-
 services:
   kafka:
     image: docker.io/apache/kafka:4.3.2
